@@ -3,18 +3,94 @@ using UnityEngine;
 public class BallMovementtesting : MonoBehaviour
 {
 
-    Vector2 forwardDirection;
-    public float speed = 1000;
-    private Rididbody2D rb;
+    // Vector2 forwardDirection;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float size = 1.0f;
+    private Rigidbody2D rb;
+
+    float speed = 5f;
+    //int score = 0;
+    Vector3 direction;
+    bool isPlaying = true;
+
     void Start()
     {
+      direction= Vector3.right;
+      
+        // float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
+        // Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.right;
+        // rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
+    }
+
+    void Update()
+    {
+        if (isPlaying)
+        {
+            transform.localPosition += direction * speed * Time.deltaTime;
+            // Debug.Log(direction);
+
+        } else{
+
+        }
         
     }
 
-    // Update is called once per frame
-    void Update()
+    private void StopBall()
     {
-        
+    isPlaying = false;
+    rb.linearVelocity = Vector3.zero;
     }
-}
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+          switch (collision.gameObject.name)
+            {
+                case "Bat":
+                    ChangeDirection();
+                    break;
+
+                
+                case "Wall_Top":
+                    ChangeDirection();
+                    break;
+
+                case "Wall_Bottom":
+                    ChangeDirection();
+                    break;
+                
+                case "Wall_Left":
+                    ChangeDirection();
+                    break;
+                
+                case "Wall_Right":
+                    ChangeDirection();
+                    Debug.Log(collision.gameObject);
+                    break;
+            } 
+       
+    }
+
+    void ChangeDirection()
+    {
+
+        if (direction == Vector3.right)
+        {
+            direction = Vector3.left;
+            Debug.Log("going left");
+           
+        }
+        else
+        {
+            direction = Vector3.right;
+            Debug.Log("going right");
+        }
+    }
+    }
+
+
+

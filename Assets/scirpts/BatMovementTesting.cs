@@ -2,15 +2,52 @@ using UnityEngine;
 
 public class BatMovementTesting : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    
+    float speed = 5f;
+    
+    
+    
+    
     void Start()
     {
-        
-    }
 
-    // Update is called once per frame
+
+    }    
+
+
+
+
+
     void Update()
     {
-        
+        if ((Input.GetKey(KeyCode.RightArrow) && gameObject.name == "Bat"))
+        {
+            transform.localPosition += Vector3.right * speed * Time.deltaTime;
+            } 
+            
+            else if ((Input.GetKey(KeyCode.LeftArrow) && gameObject.name == "Bat")) 
+            
+            {
+                transform.localPosition += Vector3.left * speed * Time.deltaTime;
+            }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
