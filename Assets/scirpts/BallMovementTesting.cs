@@ -15,11 +15,10 @@ public class BallMovementtesting : MonoBehaviour
 
     void Start()
     {
-      direction= Vector3.right;
-      
-        // float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
-        // Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.right;
-        // rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
+      direction = Vector3.right;
+      //float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
+      //Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.right;
+      //rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
     }
 
     void Update()
@@ -27,7 +26,7 @@ public class BallMovementtesting : MonoBehaviour
         if (isPlaying)
         {
             transform.localPosition += direction * speed * Time.deltaTime;
-            // Debug.Log(direction);
+            
 
         } else{
 
