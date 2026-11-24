@@ -4,7 +4,7 @@ public class BatMovementTesting : MonoBehaviour
 {
     
     float speed = 5f;
-    
+    private Rigidbody2D rb;
     
     
     
@@ -29,6 +29,15 @@ public class BatMovementTesting : MonoBehaviour
             {
                 transform.localPosition += Vector3.left * speed * Time.deltaTime;
             }
+    }
+
+    void OnTriggerStay2D(Collider2D collision){
+
+        ColliderDistance2D distance = collision.Distance(gameObject.GetComponent<BoxCollider2D>());
+        Vector2 pos = rb.position;
+        pos.x -= (distance.normal.x * distance.distance);
+
+        rb.position = (pos);
     }
 
 
