@@ -5,7 +5,8 @@ public class Brick_Spawner : MonoBehaviour
     float width = 10;
     float height = 4;
     public GameObject brickPrefab;
-    //GameObject brickSpawner;
+    float spacingX = 2f;
+    float spacingY = 1.2f;
 
     void Start(){
         CreateBricks();
@@ -25,11 +26,11 @@ public class Brick_Spawner : MonoBehaviour
 
         for(int x = 0; x < width; x++)
         {
-            float posX = gameObject.transform.position.x + x + 2;
+            float posX = gameObject.transform.position.x + x * spacingX;
 
             for(int y = 0; y < height; y++)
             {
-                float posY = gameObject.transform.position.y + y + 2;
+                float posY = gameObject.transform.position.y + y * spacingY;
 
                 Debug.Log(posX + "  " + posY);
 

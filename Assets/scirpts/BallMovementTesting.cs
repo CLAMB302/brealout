@@ -8,17 +8,17 @@ public class BallMovementtesting : MonoBehaviour
     public float size = 1.0f;
     private Rigidbody2D rb;
 
-    float speed = 5f;
+    float speed = 1f;
     //int score = 0;
     Vector3 direction;
     bool isPlaying = true;
 
     void Start()
     {
-      direction = Vector3.right;
-      //float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
-      //Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.right;
-      //rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
+      //direction = Vector3.up;
+      float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
+      Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.right;
+      rb.AddForce(initialDirection.normalized * speed, ForceMode2D.Impulse);
     }
 
     void Update()
