@@ -35,7 +35,7 @@ public class BatMovementTesting : MonoBehaviour
 
         ColliderDistance2D distance = collision.Distance(gameObject.GetComponent<BoxCollider2D>());
         Vector2 pos = rb.position;
-        pos.x -= (distance.normal.x * distance.distance);
+        pos.x -= (distance.normal.x / distance.distance);
 
         rb.position = (pos);
     }
