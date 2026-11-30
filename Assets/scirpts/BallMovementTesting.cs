@@ -98,10 +98,15 @@ public class BallMovementtesting : MonoBehaviour
     }
     
 
-    void OnTriggerEnter2D(Collider2D collision){
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("Trigger ball!");
+        //ColliderDistance2D distance = collision.Distance(gameObject.GetComponent<CircleCollider2D>());
+        //forwardDirection = Vector2.Reflect(forwardDirection, distance.normal);
 
-        ColliderDistance2D distance = collision.Distance(gameObject.GetComponent<CircleCollider2D>());
-        forwardDirection = Vector2.Reflect(forwardDirection, distance.normal);
+        float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
+        Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.up;
+        rb.AddForce(initialDirection.normalized, ForceMode2D.Impulse);
     }
 
     
