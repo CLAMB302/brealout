@@ -1,5 +1,6 @@
 using UnityEngine;
-
+using TMPro;
+using UnityEngine.SceneManagement;
 public class BatMovementTesting : MonoBehaviour
 {
     
@@ -8,6 +9,11 @@ public class BatMovementTesting : MonoBehaviour
     
     bool canGoRight = true;
     bool canGoLeft = true; 
+
+    
+    public TextMeshProUGUI scoreText;
+
+     int score = 0;
     
     
     
@@ -45,6 +51,12 @@ public class BatMovementTesting : MonoBehaviour
 
 
     }*/
+
+    public void IncreaseScore() {
+        // Increase the score + display the new score on the TextMeshPro
+        score += 10;
+        scoreText.text = score.ToString("00000");
+    }
 
     void OnTriggerEnter2D(Collider2D collision)
     {

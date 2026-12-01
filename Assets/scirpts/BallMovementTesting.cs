@@ -1,7 +1,9 @@
 using UnityEngine;
-public class BallMovementtesting : MonoBehaviour
+using UnityEngine.SceneManagement;
+public class BallMovementTesting : MonoBehaviour
 {
     
+    public BatMovementTesting score;
     
     // Vector2 forwardDirection;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,8 +39,9 @@ public class BallMovementtesting : MonoBehaviour
 
     private void StopBall()
     {
-    isPlaying = false;
-    rb.linearVelocity = Vector3.zero;
+        isPlaying = false;
+        rb.linearVelocity = Vector3.zero;
+        Destroy(gameObject);
     }
 
     void Awake()
@@ -48,7 +51,6 @@ public class BallMovementtesting : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-
 
           switch (collision.gameObject.name)
             {
@@ -69,6 +71,7 @@ public class BallMovementtesting : MonoBehaviour
                 case "Brick(Clone)":
                     //speed += 1f;
                     Destroy(collision.gameObject);
+                    score.IncreaseScore();
                     break;
 
                 case "Wall_Top":
@@ -106,7 +109,7 @@ public class BallMovementtesting : MonoBehaviour
 
         float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
         Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.up;
-        rb.AddForce(initialDirection.normalized, ForceMode2D.Impulse);
+        rb.AddForce(initialDirection * 2f, ForceMode2D.Impulse);
     }
 
     
