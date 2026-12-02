@@ -1,14 +1,19 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
 public class BallMovementTesting : MonoBehaviour
 {
     
     public BatMovementTesting score;
-    
+    public GameLife gamelife;
     // Vector2 forwardDirection;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float size = 1.0f;
     private Rigidbody2D rb;
+
+    //[SerializeField] private int lives = 4;
+    public float minY = -5.5f;
+    public float maxVelocity = 15f;
 
     float speed = 5f;
     //int score = 0;
@@ -18,6 +23,9 @@ public class BallMovementTesting : MonoBehaviour
 
     void Start()
     {
+        // TODO: Very very slow 
+        gamelife = FindObjectsOfType<GameLife>()[0];
+
       //direction = Vector3.up;
       float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
       Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.up;
@@ -26,22 +34,34 @@ public class BallMovementTesting : MonoBehaviour
 
     void Update()
     {
-        if (isPlaying)
+        if (transform.position.y < minY)
         {
-            //transform.localPosition += direction * speed * Time.deltaTime;
+
+            {
+                transform.position = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;
+
+            }
+
+            if (rb.linearVelocity.magnitude > maxVelocity)
+            {
+                rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, maxVelocity);
+            }
             
 
-        } else{
-
         }
-        
     }
+
+
 
     private void StopBall()
     {
         isPlaying = false;
         rb.linearVelocity = Vector3.zero;
+        gamelife.TakeLife();
         Destroy(gameObject);
+        // lives = lives - 1;
+        // Debug.Log("Lives:"  + lives);
     }
 
     void Awake()
@@ -111,6 +131,8 @@ public class BallMovementTesting : MonoBehaviour
         Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.up;
         rb.AddForce(initialDirection * 2f, ForceMode2D.Impulse);
     }
+
+
 
     
 }
