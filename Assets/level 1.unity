@@ -486,11 +486,6 @@ MonoBehaviour:
   score: {fileID: 568926277}
   gamelife: {fileID: 0}
   size: 1
-  livesImage:
-  - {fileID: 2074117154}
-  - {fileID: 848334846}
-  - {fileID: 32319886}
-  - {fileID: 147520079}
   minY: -5.5
   maxVelocity: 15
 --- !u!1 &213051393
