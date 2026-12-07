@@ -15,6 +15,12 @@ public class BallMovementTesting : MonoBehaviour
     public float minY = -5.5f;
     public float maxVelocity = 15f;
 
+    private AudioSource audioSource;
+    public GameObject[] GameOverPanel;
+    public AudioClip squeek;
+
+    
+
     float speed = 5f;
     //int score = 0;
     Vector3 direction;
@@ -30,6 +36,7 @@ public class BallMovementTesting : MonoBehaviour
       float launchAngle = UnityEngine.Random.Range(-20f, 20f); // degrees
       Vector3 initialDirection = Quaternion.Euler(0f, 0f, launchAngle) * Vector3.up;
       rb.AddForce(initialDirection.normalized, ForceMode2D.Impulse);
+      audioSource = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -90,6 +97,7 @@ public class BallMovementTesting : MonoBehaviour
 
                 case "Brick(Clone)":
                     //speed += 1f;
+                    audioSource.PlayOneShot(squeek);
                     Destroy(collision.gameObject);
                     score.IncreaseScore();
                     break;
@@ -133,9 +141,14 @@ public class BallMovementTesting : MonoBehaviour
     }
 
 
-
+    //    void restart()
+    // {
+    //     Time.timeScale = 1;
+    //     SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    // }
     
 }
+
 
 
 

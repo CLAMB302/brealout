@@ -25,6 +25,7 @@ public class GameLife : MonoBehaviour
     void GameOver()
     {
         Debug.Log("Game Over");
+        
 
     }
     
